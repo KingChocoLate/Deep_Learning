@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from utils import get_device
 from model import PlantDiseaseModel
 
-MODEL_PATH = Path("saved_models/plantdisess.pth")
+MODEL_PATH = Path("saved_models/plant_disease_resnet18_model.pth")
 
 def load_model(device):
     checkpoint = torch.load(f=MODEL_PATH)

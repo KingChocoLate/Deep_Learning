@@ -33,10 +33,11 @@ I used iterative stratification to preserve the distribution of labels across th
 | Optimizer | Adam |
 | Loss function | BCEWithLogitsLoss |
 | Epochs | 10 |
+| Decision threshold | 0.35 |
 
 I froze the pretrained backbone and replaced the classification layer with six outputs.
 
-To address class imbalance, I calculated positive class weights from the training data. I also experimented with decision thresholds to examine their effect on precision and recall.
+I calculated positive class weights from the training labels to account for class imbalance. I also experimented with different decision thresholds to examine their effect on precision and recall. The current model uses a threshold of 0.35.  
 
 ## Evaluation
 
@@ -67,7 +68,12 @@ Place the extracted dataset under `dataset/`, including `train.csv` and `train_i
 python prepare_data.py
 python training.py
 python test_models.py
-```
+```  
+
+## Saved model
+
+The evaluation script and Streamlit application use
+`saved_models/multilabel_model_pos_weights_added.pth`.  
 
 ## Related project
 

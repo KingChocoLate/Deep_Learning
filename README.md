@@ -35,4 +35,30 @@ An apple leaf can exhibit multiple diseases simultaneously. I used EfficientNet-
 
 ## Setup
 
-Each branch contains a separate implementation and setup instructions. Use separate working directories to avoid dataset conflicts.
+Each project has its own branch, dependencies and dataset preparation script.
+
+### Tomato leaf classification
+
+```bash
+git clone --branch Image_Classification --single-branch \
+  https://github.com/KingChocoLate/Deep_Learning.git tomato-classification
+
+cd tomato-classification
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+### Apple leaf classification
+
+```bash
+git clone --branch Multilabel_Classification --single-branch \
+  https://github.com/KingChocoLate/Deep_Learning.git apple-classification
+
+cd apple-classification
+python -m pip install -r requirements.txt
+streamlit run streamlit_demo/app.py
+```
+
+Run each example from a separate working directory. Both projects use a local `dataset` folder with different structures.
+
+See the README in each branch for dataset preparation and training instructions.

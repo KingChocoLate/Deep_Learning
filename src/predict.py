@@ -13,7 +13,7 @@ from model import PlantDiseaseModel
 MODEL_PATH = Path("saved_models/plant_disease_resnet18_model.pth")
 
 def load_model(device):
-    checkpoint = torch.load(f=MODEL_PATH)
+    checkpoint = torch.load(MODEL_PATH, map_location=device, weights_only=True)
     
     class_names = checkpoint["class_names"]
     num_classes = len(class_names)

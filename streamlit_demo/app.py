@@ -200,11 +200,10 @@ st.markdown(
 
 def safe_torch_load(path: Path, device: torch.device) -> Any:
     """
-    Load a state-dict checkpoint safely.
+    Load the project's trusted training checkpoint.
 
-    weights_only=True is supported by current PyTorch releases. The TypeError
-    fallback only exists for older PyTorch versions that do not expose this
-    argument.
+    The checkpoint contains the model parameters, optimizer and loss
+    function. Only load checkpoint files from a trusted source.
     """
     try:
         return torch.load(

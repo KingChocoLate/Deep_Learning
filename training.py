@@ -292,10 +292,11 @@ def test_model(
     testing_results = evaluate_model(model, dataloader, loss_fn, device, threshold)
 
     print("______________Final Test Results______________")
-    print(f"Test Loss: {testing_results["val_loss"]}")
-    print(f"Test Precision: {testing_results["macro_precision"]}")
-    print(f"Test Recall: {testing_results["macro_recall"]}")
-    print(f"Test F1_Score: {testing_results["macro_f1"]}")
+    print(f"Test loss: {testing_results['val_loss']:.4f}")
+    print(f"Macro precision: {testing_results['macro_precision']:.4f}")
+    print(f"Macro recall: {testing_results['macro_recall']:.4f}")
+    print(f"Macro F1: {testing_results['macro_f1']:.4f}")
+    print(f"Micro F1: {testing_results['micro_f1']:.4f}")
 
     print("\nPer-label classification report:\n")
     classi_report = classification_report(

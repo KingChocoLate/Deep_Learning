@@ -56,11 +56,7 @@ def transform() -> tuple[transforms, transforms, transforms]:
         )
     ])
 
-    val_transform = transforms.Compose([
-        transforms.Resize(size=(380, 380)),
-        transforms.ToTensor()
-    ])
-
+    val_transform = EfficientNet_B4_Weights.DEFAULT.transforms()
     test_transform = val_transform
 
     return train_transform, val_transform, test_transform

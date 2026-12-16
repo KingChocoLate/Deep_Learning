@@ -9,13 +9,13 @@ Two independent projects I developed while learning deep learning with PyTorch. 
 | [Tomato Leaf Disease](https://github.com/KingChocoLate/Deep_Learning/tree/Image_Classification) | Single-label | ResNet18 | PlantVillage |
 | [Apple Leaf Disease](https://github.com/KingChocoLate/Deep_Learning/tree/Multilabel_Classification) | Multi-label | EfficientNet-B4 | Plant Pathology 2021 – FGVC8 |  
 
-## Websites  
+## Live demos 
 - [Tomato Leaf Disease](https://tomato-leaves-disease.streamlit.app/)
 - [Apple Leaf Disease](https://multilabel-classification-by-odom.streamlit.app/)
 
 ## Tomato Leaf Disease Classification
 
-Trained a pretrained ResNet18 classification head to distinguish ten tomato leaf categories.
+I froze the pretrained ResNet18 backbone and trained a new classification layer to distinguish ten tomato leaf categories.
 
 - Applied transfer learning and data augmentation.
 - Evaluated classification accuracy and analyzed misclassifications using a confusion matrix.

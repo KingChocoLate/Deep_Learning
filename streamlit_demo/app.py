@@ -320,7 +320,7 @@ def load_model(
     if not checkpoint_path.exists():
         raise FileNotFoundError(
             f"Model file not found at: {checkpoint_path}\n\n"
-            "f"Place your checkpoint at {checkpoint_path}, or update "
+            f"Place your checkpoint at {checkpoint_path}, or update "
             "MODEL_PATH near the top of app.py."
         )
 

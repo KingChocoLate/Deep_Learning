@@ -1,23 +1,38 @@
-# Plant disease classification in PyTorch
+# Plant Disease Classification
 
-I built these two projects to learn how to train and evaluate image classifiers. Each project has its own branch and Streamlit app.
+Two independent projects I developed while learning deep learning with PyTorch. I implemented the training and evaluation pipelines for both projects and built Streamlit applications to test the trained models.
 
-| Project | Prediction | Evaluation |
-| --- | --- | --- |
-| [Tomato leaves](https://github.com/KingChocoLate/Deep_Learning/tree/Image_Classification) | ResNet18 predicts one of ten PlantVillage classes. | Accuracy and confusion matrix |
-| [Apple leaves](https://github.com/KingChocoLate/Deep_Learning/tree/Multilabel_Classification) | EfficientNet-B4 predicts six labels independently. | Micro F1, macro F1 and per-label errors |
+## Projects
 
-For tomato leaves, I looked at which diseases the model confused with one another. For apple leaves, several diseases can occur together, so I looked at how the decision threshold affected precision and recall.
+| Project | Classification | Architecture | Dataset |
+|---|---|---|---|
+| [Tomato Leaf Disease](https://github.com/KingChocoLate/Deep_Learning/tree/Image_Classification) | Single-label | ResNet18 | PlantVillage |
+| [Apple Leaf Disease](https://github.com/KingChocoLate/Deep_Learning/tree/Multilabel_Classification) | Multi-label | EfficientNet-B4 | Plant Pathology 2021 – FGVC8 |  
 
-## Open a project
-
-- **Tomato** — [Training](https://github.com/KingChocoLate/Deep_Learning/blob/Image_Classification/src/train.py) · [Streamlit app](https://github.com/KingChocoLate/Deep_Learning/blob/Image_Classification/app.py)
-- **Apple** — [Training](https://github.com/KingChocoLate/Deep_Learning/blob/Multilabel_Classification/training.py) · [Evaluation](https://github.com/KingChocoLate/Deep_Learning/blob/Multilabel_Classification/test_models.py) · [Streamlit app](https://github.com/KingChocoLate/Deep_Learning/blob/Multilabel_Classification/streamlit_demo/app.py)
-
-Use a separate working directory for each project to avoid dataset conflicts.
-
----
 ## Websites  
+- [Tomato Leaf Disease](https://tomato-leaves-disease.streamlit.app/)
+- [Apple Leaf Disease](https://multilabel-classification-by-odom.streamlit.app/)
 
-For Tomato leaves Classification : [tomato-leaves-disease.streamlit.app](https://tomato-leaves-disease.streamlit.app/)  
-For Apple leaves Multilabel Classification : [multilabel-classification-by-odom.streamlit.app](https://multilabel-classification-by-odom.streamlit.app/)
+## Tomato Leaf Disease Classification
+
+Trained a pretrained ResNet18 classification head to distinguish ten tomato leaf categories.
+
+- Applied transfer learning and data augmentation.
+- Evaluated classification accuracy and analyzed misclassifications using a confusion matrix.
+- Developed a Streamlit application for image-based predictions.
+
+[Source code](https://github.com/KingChocoLate/Deep_Learning/tree/Image_Classification) · [Training](https://github.com/KingChocoLate/Deep_Learning/blob/Image_Classification/src/train.py) · [Streamlit application](https://github.com/KingChocoLate/Deep_Learning/blob/Image_Classification/app.py)
+
+## Apple Leaf Disease Classification
+
+An apple leaf can exhibit multiple diseases simultaneously. I used EfficientNet-B4 to predict six labels independently.
+
+- Implemented a custom PyTorch dataset and multi-label stratified splitting.
+- Used weighted binary cross-entropy to address class imbalance.
+- Experimented with prediction thresholds and evaluated micro and macro F1 scores.
+
+[Source code](https://github.com/KingChocoLate/Deep_Learning/tree/Multilabel_Classification) · [Training](https://github.com/KingChocoLate/Deep_Learning/blob/Multilabel_Classification/training.py) · [Evaluation](https://github.com/KingChocoLate/Deep_Learning/blob/Multilabel_Classification/test_models.py) · [Streamlit application](https://github.com/KingChocoLate/Deep_Learning/blob/Multilabel_Classification/streamlit_demo/app.py)
+
+## Setup
+
+Each branch contains a separate implementation and setup instructions. Use separate working directories to avoid dataset conflicts.

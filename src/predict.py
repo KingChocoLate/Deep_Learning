@@ -22,6 +22,7 @@ def load_model(device):
     model.fc = nn.Linear(in_features=model.fc.in_features, out_features=num_classes)
     model.load_state_dict(checkpoint["state_dict"])
     model = model.to(device)
+    model.eval()
 
     return model, class_names
 

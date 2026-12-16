@@ -15,3 +15,8 @@ For tomato leaves, I looked at which diseases the model confused with one anothe
 - **Apple** — [Training](https://github.com/KingChocoLate/Deep_Learning/blob/Multilabel_Classification/training.py) · [Evaluation](https://github.com/KingChocoLate/Deep_Learning/blob/Multilabel_Classification/test_models.py) · [Streamlit app](https://github.com/KingChocoLate/Deep_Learning/blob/Multilabel_Classification/streamlit_demo/app.py)
 
 Use a separate working directory for each project to avoid dataset conflicts.
+
+---
+
+For Tomato leaves Classification : (https://tomato-leaves-disease.streamlit.app/) tomato-leaves-disease.streamlit.app
+For Apple leaves Multilabel Classification : (https://multilabel-classification-by-odom.streamlit.app/) multilabel-classification-by-odom.streamlit.app

@@ -23,8 +23,15 @@ TRAIN_RATIO = 0.8
 VAL_RATIO = 0.1
 TEST_RATIO = 0.1
 
+if not RAW_DATA_DIR.is_dir():
+    raise FileNotFoundError(f"Dataset not found: {RAW_DATA_DIR}")
+
 if OUTPUT_DATA_DIR.exists():
-    shutil.rmtree(OUTPUT_DATA_DIR)
+    raise FileExistsError(
+        f"{OUTPUT_DATA_DIR} already exists. Preserve the existing split."
+    )
+
+random.seed(42)
 
 for split in ["train", "valid", "test"]:
     for class_name in SELECTED_CLASSES:
@@ -37,6 +44,7 @@ for class_name in SELECTED_CLASSES:
     for extension in ["*.jpg", "*.jpeg", "*.png", "*.JPG", "*.JPEG", "*.PNG"]:
         images.extend(class_path.glob(extension))
     
+    images.sort()
     random.shuffle(images)
 
     num_images = len(images)

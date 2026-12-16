@@ -29,18 +29,21 @@ def main():
     
     test_model = model.Multilabel_Model(NUM_CLASSES).to(device)
     
-    checkpoint = torch.load("saved_models/multilabel_model_pos_weights_added.pth", weights_only=False)
-
+    checkpoint = torch.load(
+        "saved_models/multilabel_model_pos_weights_added.pth",
+        map_location=device,
+        weights_only=False
+    )
     test_model.load_state_dict(checkpoint["model_state_dict"])
 
-    loss_fn = torch.nn.BCEWithLogitsLoss()
+    loss_fn = checkpoint["loss_fn"].to(device)
 
     training.test_model(model=test_model,
                         dataloader=test_dataloader,
                         loss_fn=loss_fn,
                         device=device,
                         class_names=CLASS_NAMES,
-                        threshold=0.5
+                        threshold=checkpoint.get("threshold", training.THRESHOLD)
                         )
     
 if __name__ == "__main__":

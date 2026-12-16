@@ -27,7 +27,9 @@ I froze the pretrained backbone and replaced the final fully connected layer wit
 
 ## Evaluation
 
-I evaluated the model using classification accuracy, a per-class classification report and a confusion matrix to identify commonly misclassified categories.
+I evaluated the classifier using test accuracy, a per-class classification report and a confusion matrix.
+
+One of the most frequent errors was confusing late blight with early blight. The classifier predicted early blight for 15 test images labeled as late blight.
 
 ## Run locally
 

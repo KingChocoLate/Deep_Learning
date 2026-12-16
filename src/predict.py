@@ -35,7 +35,7 @@ def get_transform():
 def predict_image(image_path, model, class_names, transform, device):
     image_path = Path(image_path)
 
-    image = Image.open(image_path)
+    image = Image.open(image_path).convert("RGB")
     image_tensor = transform(image).unsqueeze(0).to(device)
 
     with torch.inference_mode():

@@ -22,7 +22,9 @@ def encode_labels(labels: str) -> list[float]:
     return [1.0 if label in image_labels else 0.0 for label in LABEL_NAMES]
 
 def load_dataframes(csv_path: Path) -> pd.DataFrame:
-    if any(Path("dataset").iterdir()):
+    DATASET_DIR.mkdir(parents=True, exist_ok=True)
+    
+    if any(DATASET_DIR.iterdir()):
         dataframe = pd.read_csv(csv_path)
     else:
         with zipfile.ZipFile('plant-pathology-2021-fgvc8.zip', 'r') as zip_ref:

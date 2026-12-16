@@ -18,5 +18,5 @@ Use a separate working directory for each project to avoid dataset conflicts.
 
 ---
 
-For Tomato leaves Classification : (https://tomato-leaves-disease.streamlit.app/) tomato-leaves-disease.streamlit.app
-For Apple leaves Multilabel Classification : (https://multilabel-classification-by-odom.streamlit.app/) multilabel-classification-by-odom.streamlit.app
+For Tomato leaves Classification : [tomato-leaves-disease.streamlit.app](https://tomato-leaves-disease.streamlit.app/)
+For Apple leaves Multilabel Classification : [multilabel-classification-by-odom.streamlit.app](https://multilabel-classification-by-odom.streamlit.app/)

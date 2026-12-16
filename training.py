@@ -1,6 +1,7 @@
 from datasets_ready import Multilabel_Dataset, dataloader
 from torchvision import transforms
 from torchvision.transforms import InterpolationMode
+from torchvision.models import EfficientNet_B4_Weights
 import torch
 from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
